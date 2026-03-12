@@ -1,0 +1,313 @@
+body {
+  font-family:
+    Helvetica, Arial,
+    "Noto Sans JP",
+    Meiryo,
+    sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #111;
+  background-color: #fafafa;
+  overflow: initial;
+  box-sizing: border-box;
+  overflow-wrap: break-word
+}
+/*文字がはみ出す場合に改行*/
+
+/* 印刷の際に背景を白にする */
+@media print {
+  body {
+    background-color: #ffffff;
+  }
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  color: #000
+}
+
+h1 {
+  font-size: 2.25em;
+  font-weight: 300;
+  padding-bottom: 0.3em
+}
+
+h2 {
+  font-size: 1.75em;
+  font-weight: 400;
+  padding-bottom: 0.3em
+}
+
+h3 {
+  font-size: 1.5em;
+  font-weight: 500
+}
+
+h4 {
+  font-size: 1.25em;
+  font-weight: 600
+}
+
+h5 {
+  font-size: 1.1em;
+  font-weight: 600
+}
+
+h6 {
+  font-size: 1em;
+  font-weight: 600
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 600
+}
+
+h5 {
+  font-size: 1em
+}
+
+h6 {
+  color: #5c5c5c
+}
+
+
+a {
+  color: #08c;
+  text-decoration: none
+}
+
+a:hover {
+  color: #00a3f5;
+  text-decoration: none
+}
+
+
+blockquote {
+  margin: 1em 0;
+  font-size: inherit;
+  padding: 0 1em;
+  color: #5c5c5c;
+  background-color: #f0f0f0;
+  border-left: 4px solid #d6d6d6
+}
+
+table {
+  margin: 0.9em 0 1em 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  display: table;
+  overflow: auto;
+  word-break: keep-all
+}
+.center table{
+  margin:auto
+}
+
+/* 横幅がでかいテーブルだけブロックで表示する*/
+.largeblock table{
+  display:block; 
+}
+
+/* 印刷の際にtablewrapクラスだけテーブルを改行 */
+@media print {
+  .tablewrap>table {
+    width: 100% !important;
+    /* 印刷幅に合わせてテーブルを広げる */
+    table-layout: auto;
+    /* 必要に応じて自動レイアウトを許可 */
+  }
+
+  .tablewrap>table td,
+  .tablewrap>table th {
+    word-break: break-word;
+    /* 単語の区切りで改行を試みる */
+    white-space: normal !important;
+    /* 折り返しを有効にする */
+  }
+}
+
+/* ヘッダー行は太字 */
+table th {
+  font-weight: bold;
+}
+
+table td,
+table th {
+  border: 1px solid #d6d6d6;
+  padding: 6px 13px
+}
+
+table.highlightpygtable td,
+table.highlightpygtable th {
+  border: 1px solid #d6d6d6;
+  padding: 2px 13px
+}
+
+
+pre,
+code {
+  font-family:
+    Consolas,
+    "Courier New",
+    "BIZ UDGothic",
+    monospace; 
+}
+
+pre{
+  margin-block: 0px 0px;
+}
+
+/* inline code */
+code
+ {
+  background-color: #e8e8e8;
+}
+code:not(.highlightpyg code)::before,
+code:not(.highlightpyg code)::after{
+  letter-spacing: -0.2em;
+  content: " "
+}
+
+
+/* html body :not(div.highlightpyg pre) code {
+  background-color: #222222;
+} */
+/* html body div.highlightpyg :not(pre) code {
+  background-color: #e8e8e8;
+}
+html body div.highlightpyg :not(pre) code::after,
+html body div.highlightpyg :not(pre) code::before {
+  letter-spacing: -0.2em;
+  content: " "
+} */
+
+
+
+/* 印刷の際に横幅が長いものを改行 */
+@media print {
+
+  html body pre code {
+    /* white-space: pre-wrap; */
+    white-space-collapse: preserve;
+    text-wrap-mode: wrap;
+  }
+}
+
+
+/* imgの横幅。縦横比を維持 */
+img.imgwidth10 {
+  width: 10%;
+  object-fit: contain;
+}
+img.imgwidth20 {
+  width: 20%;
+  object-fit: contain;
+}
+img.imgwidth30 {
+  width: 30%;
+  object-fit: contain;
+}
+img.imgwidth40 {
+  width: 40%;
+  object-fit: contain;
+}
+img.imgwidth50 {
+  width: 50%;
+  object-fit: contain;
+}
+img.imgwidth60 {
+  width: 60%;
+  object-fit: contain;
+}
+img.imgwidth70 {
+  width: 70%;
+  object-fit: contain;
+}
+img.imgwidth80 {
+  width: 80%;
+  object-fit: contain;
+}
+img.imgwidth90 {
+  width: 90%;
+  object-fit: contain;
+}
+img.imgwidth100 {
+  /* max-width: 100%; */
+  width: 100%;
+  object-fit: contain;
+}
+
+img.imgheight5 {
+  max-height: 5em;
+}
+img.imgheight10 {
+  max-height: 10em;
+}
+img.imgheight15 {
+  max-height: 15em;
+}
+img.imgheight20 {
+  max-height: 20em;
+}
+img.imgheight25 {
+  max-height: 25em;
+}
+img.imgheight30 {
+  max-height: 30em;
+}
+img.imgheight35 {
+  max-height: 35em;
+}
+img.imgheight40 {
+  max-height: 40em;
+}
+
+/* 中央ぞろえ */
+.center {
+  text-align: center;
+}
+
+/* 要素自体をセンター */
+/* div.center {
+  margin: 0 auto;
+} */
+
+/* .center table {
+  display: inline-block;
+  margin: 0 auto;
+} */
+
+/* このクラスの要素の下にスペース */
+.vspace {
+  margin-bottom: 2em;
+}
+
+/* このクラスの要素の下に大きくスペース */
+.vlargespace {
+  margin-bottom: 5em;
+}
+
+/* 回答例を字下げ 相対値 */
+/* details.kaitourei {
+  padding-left: 2em;
+} */
+
+
+
+
+/* 段落先頭を1字字下げ */
+/* #my-id p {
+  text-indent: 1em;
+} */

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+    <meta charset="utf-8">
+    <title>データベース2_講義</title>
+    <script>
+  window.MathJax = {
+  tex: {
+    tags: 'ams'
+  }
+};
+</script>
+
+    <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>body {
+  font-family:
+    Helvetica, Arial,
+    "Noto Sans JP",
+    Meiryo,
+    sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #111;
+  background-color: #fafafa;
+  overflow: initial;
+  box-sizing: border-box;
+  overflow-wrap: break-word
+}
+/*文字がはみ出す場合に改行*/
+
+/* 印刷の際に背景を白にする */
+@media print {
+  body {
+    background-color: #ffffff;
+  }
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  color: #000
+}
+
+h1 {
+  font-size: 2.25em;
+  font-weight: 300;
+  padding-bottom: 0.3em
+}
+
+h2 {
+  font-size: 1.75em;
+  font-weight: 400;
+  padding-bottom: 0.3em
+}
+
+h3 {
+  font-size: 1.5em;
+  font-weight: 500
+}
+
+h4 {
+  font-size: 1.25em;
+  font-weight: 600
+}
+
+h5 {
+  font-size: 1.1em;
+  font-weight: 600
+}
+
+h6 {
+  font-size: 1em;
+  font-weight: 600
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 600
+}
+
+h5 {
+  font-size: 1em
+}
+
+h6 {
+  color: #5c5c5c
+}
+
+
+a {
+  color: #08c;
+  text-decoration: none
+}
+
+a:hover {
+  color: #00a3f5;
+  text-decoration: none
+}
+
+
+blockquote {
+  margin: 1em 0;
+  font-size: inherit;
+  padding: 0 1em;
+  color: #5c5c5c;
+  background-color: #f0f0f0;
+  border-left: 4px solid #d6d6d6
+}
+
+table {
+  margin: 0.9em 0 1em 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  display: table;
+  overflow: auto;
+  word-break: keep-all
+}
+.center table{
+  margin:auto
+}
+
+/* 横幅がでかいテーブルだけブロックで表示する*/
+.largeblock table{
+  display:block; 
+}
+
+/* 印刷の際にtablewrapクラスだけテーブルを改行 */
+@media print {
+  .tablewrap>table {
+    width: 100% !important;
+    /* 印刷幅に合わせてテーブルを広げる */
+    table-layout: auto;
+    /* 必要に応じて自動レイアウトを許可 */
+  }
+
+  .tablewrap>table td,
+  .tablewrap>table th {
+    word-break: break-word;
+    /* 単語の区切りで改行を試みる */
+    white-space: normal !important;
+    /* 折り返しを有効にする */
+  }
+}
+
+/* ヘッダー行は太字 */
+table th {
+  font-weight: bold;
+}
+
+table td,
+table th {
+  border: 1px solid #d6d6d6;
+  padding: 6px 13px
+}
+
+table.highlightpygtable td,
+table.highlightpygtable th {
+  border: 1px solid #d6d6d6;
+  padding: 2px 13px
+}
+
+
+pre,
+code {
+  font-family:
+    Consolas,
+    "Courier New",
+    "BIZ UDGothic",
+    monospace; 
+}
+
+pre{
+  margin-block: 0px 0px;
+}
+
+/* inline code */
+code
+ {
+  background-color: #e8e8e8;
+}
+code:not(.highlightpyg code)::before,
+code:not(.highlightpyg code)::after{
+  letter-spacing: -0.2em;
+  content: " "
+}
+
+
+/* html body :not(div.highlightpyg pre) code {
+  background-color: #222222;
+} */
+/* html body div.highlightpyg :not(pre) code {
+  background-color: #e8e8e8;
+}
+html body div.highlightpyg :not(pre) code::after,
+html body div.highlightpyg :not(pre) code::before {
+  letter-spacing: -0.2em;
+  content: " "
+} */
+
+
+
+/* 印刷の際に横幅が長いものを改行 */
+@media print {
+
+  html body pre code {
+    /* white-space: pre-wrap; */
+    white-space-collapse: preserve;
+    text-wrap-mode: wrap;
+  }
+}
+
+
+/* imgの横幅。縦横比を維持 */
+img.imgwidth10 {
+  width: 10%;
+  object-fit: contain;
+}
+img.imgwidth20 {
+  width: 20%;
+  object-fit: contain;
+}
+img.imgwidth30 {
+  width: 30%;
+  object-fit: contain;
+}
+img.imgwidth40 {
+  width: 40%;
+  object-fit: contain;
+}
+img.imgwidth50 {
+  width: 50%;
+  object-fit: contain;
+}
+img.imgwidth60 {
+  width: 60%;
+  object-fit: contain;
+}
+img.imgwidth70 {
+  width: 70%;
+  object-fit: contain;
+}
+img.imgwidth80 {
+  width: 80%;
+  object-fit: contain;
+}
+img.imgwidth90 {
+  width: 90%;
+  object-fit: contain;
+}
+img.imgwidth100 {
+  /* max-width: 100%; */
+  width: 100%;
+  object-fit: contain;
+}
+
+img.imgheight5 {
+  max-height: 5em;
+}
+img.imgheight10 {
+  max-height: 10em;
+}
+img.imgheight15 {
+  max-height: 15em;
+}
+img.imgheight20 {
+  max-height: 20em;
+}
+img.imgheight25 {
+  max-height: 25em;
+}
+img.imgheight30 {
+  max-height: 30em;
+}
+img.imgheight35 {
+  max-height: 35em;
+}
+img.imgheight40 {
+  max-height: 40em;
+}
+
+/* 中央ぞろえ */
+.center {
+  text-align: center;
+}
+
+/* 要素自体をセンター */
+/* div.center {
+  margin: 0 auto;
+} */
+
+/* .center table {
+  display: inline-block;
+  margin: 0 auto;
+} */
+
+/* このクラスの要素の下にスペース */
+.vspace {
+  margin-bottom: 2em;
+}
+
+/* このクラスの要素の下に大きくスペース */
+.vlargespace {
+  margin-bottom: 5em;
+}
+
+/* 回答例を字下げ 相対値 */
+/* details.kaitourei {
+  padding-left: 2em;
+} */
+
+
+
+
+/* 段落先頭を1字字下げ */
+/* #my-id p {
+  text-indent: 1em;
+} */</style><style>/* This stylesheet was created using Pygments*/
+pre { line-height: 125%; }
+.highlightpygtable .linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+.highlightpygtable .code { width : 100%; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlightpyg .hll { background-color: #ffffcc }
+.highlightpyg { background: #e8e8e8; }
+.highlightpyg .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlightpyg .err { border: 1px solid #FF0000 } /* Error */
+.highlightpyg .k { color: #006000; font-weight: bold } /* Keyword */
+.highlightpyg .o { color: #666666 } /* Operator */
+.highlightpyg .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlightpyg .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlightpyg .cp { color: #9C6500 } /* Comment.Preproc */
+.highlightpyg .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlightpyg .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlightpyg .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlightpyg .gd { color: #A00000 } /* Generic.Deleted */
+.highlightpyg .ge { font-style: italic } /* Generic.Emph */
+.highlightpyg .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlightpyg .gr { color: #E40000 } /* Generic.Error */
+.highlightpyg .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlightpyg .gi { color: #008400 } /* Generic.Inserted */
+.highlightpyg .go { color: #313131 } /* Generic.Output */
+.highlightpyg .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlightpyg .gs { font-weight: bold } /* Generic.Strong */
+.highlightpyg .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlightpyg .gt { color: #0044DD } /* Generic.Traceback */
+.highlightpyg .kr { color: #006000; font-weight: bold } /* Keyword.Reserved */
+.highlightpyg .kc { color: #006000; font-weight: bold } /* Keyword.Constant */
+.highlightpyg .kd { color: #006000; font-weight: bold } /* Keyword.Declaration */
+.highlightpyg .kn { color: #006000; font-weight: bold } /* Keyword.Namespace */
+.highlightpyg .kp { color: #006000 } /* Keyword.Pseudo */
+.highlightpyg .kr { color: #006000; font-weight: bold } /* Keyword.Reserved */
+
+.highlightpyg .kt { color: #B00040 } /* Keyword.Type */
+.highlightpyg .m { color: #333333 } /* Literal.Number */
+.highlightpyg .s { color: #BA2121 } /* Literal.String */
+.highlightpyg .na { color: #687822 } /* Name.Attribute */
+
+.highlightpyg .nb { color: #006000 } /* Name.Builtin */
+
+.highlightpyg .n { color: #000000 } /* 追加 */
+
+.highlightpyg .nc { color: #0000FF; font-weight: bold } /* Name.Class */
+.highlightpyg .no { color: #880000 } /* Name.Constant */
+.highlightpyg .nd { color: #AA22FF } /* Name.Decorator */
+.highlightpyg .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlightpyg .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlightpyg .nf { color: #0000FF } /* Name.Function */
+.highlightpyg .nl { color: #767600 } /* Name.Label */
+.highlightpyg .nn { color: #0000FF; font-weight: bold } /* Name.Namespace */
+.highlightpyg .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlightpyg .nv { color: #19177C } /* Name.Variable */
+.highlightpyg .ow { color: #AA22FF; font-weight: bold } /* Operator.Word */
+.highlightpyg .w { color: #bbbbbb } /* Text.Whitespace */
+.highlightpyg .mb { color: #333333 } /* Literal.Number.Bin */
+.highlightpyg .mf { color: #333333 } /* Literal.Number.Float */
+.highlightpyg .mh { color: #333333 } /* Literal.Number.Hex */
+.highlightpyg .mi { color: #333333 } /* Literal.Number.Integer */
+.highlightpyg .mo { color: #333333 } /* Literal.Number.Oct */
+
+.highlightpyg .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlightpyg .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlightpyg .sc { color: #BA2121 } /* Literal.String.Char */
+.highlightpyg .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlightpyg .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlightpyg .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlightpyg .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlightpyg .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlightpyg .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+
+.highlightpyg .sx { color: #006000 } /* Literal.String.Other */
+
+.highlightpyg .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlightpyg .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlightpyg .ss { color: #19177C } /* Literal.String.Symbol */
+
+.highlightpyg .bp { color: #006000 } /* Name.Builtin.Pseudo */
+
+.highlightpyg .fm { color: #0000FF } /* Name.Function.Magic */
+.highlightpyg .vc { color: #19177C } /* Name.Variable.Class */
+.highlightpyg .vg { color: #19177C } /* Name.Variable.Global */
+.highlightpyg .vi { color: #19177C } /* Name.Variable.Instance */
+.highlightpyg .vm { color: #19177C } /* Name.Variable.Magic */
+.highlightpyg .il { color: #333333 } /* Literal.Number.Integer.Long */</style></head>
+  <body><button id="saveButton" type="button">HTMLを保存</button><details class="toc" open><summary>目次</summary>
+<ul><li><a href="#データベースii-講義">データベースII 講義</a><ul><li><a href="#関係代数">関係代数</a></li><li><a href="#sqlでの表現">SQLでの表現</a></li><li><a href="#vmの起動">VMの起動</a></li><li><a href="#mermaid">Mermaid</a></li><li><a href="#演習課題">演習課題</a></li></ul></li></ul></details>
+<h1 id="データベースii-講義">データベースII 講義</h1>
+<p>PostgreSQLのバージョンは 16 です。データベースクラスターは <code>/var/lib/postgresql/16/main/</code> に配置されています。</p>
+<h2 id="関係代数">関係代数　</h2>
+<p><span class="math display">\[
+  {\Large R_{sutuden\_club}}=
+  \begin{array}{|c|c|c|}
+    \hline
+    \textbf{student_name} & \textbf{club}& \textbf{title} \\
+    \hline
+    \text{student1} & \text{tennis} & \text{captain}\\
+    \hline
+    \text{student2} & \text{chess} & \text{other}\\
+    \hline
+  \end{array}
+\]</span></p>
+<p><span class="math display">\[
+  {\Large S_{club\_room}}=
+  \begin{array}{|c|c|}
+    \hline
+    \textbf{club} & \textbf{room} \\
+    \hline
+    \text{chess} & \text{room_a} \\
+    \hline
+    \text{tennis} & \text{ room_b} \\
+    \hline
+    \text{basketball} & \text{room_c} \\
+    \hline
+  \end{array}
+\]</span></p>
+<p><span class="math display">\[
+{\Large R_{sutuden\_club} \Join S_{club\_room}} =
+  \begin{array}{|c|c|c|}
+    \hline
+    \textbf{student_name} & \textbf{club}& \textbf{title} & \textbf{room}\\
+    \hline
+    \text{student1} & \text{tennis} & \text{captain}& \text{room_b}\\
+    \hline
+    \text{student2} & \text{chess} & \text{other}& \text{room_a}\\
+    \hline
+  \end{array}
+\]</span></p>
+<ul>
+<li>選択 <span class="math display">\[
+  \sigma_C\left(R_{sutuden\_club} \Join S_{club\_room}\right)
+\]</span> これは次の表現と同じである。<span class="math inline">\(R_{sutuden\_club} \Join_C S_{club\_room}\)</span></li>
+</ul>
+<h2 id="sqlでの表現">SQLでの表現</h2>
+<p>上記 <span class="math inline">\(R_{sutuden\_club}\)</span>に対応するテーブルは次のように書かれる。</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">student_name</th>
+<th style="text-align: center;">club</th>
+<th style="text-align: center;">title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">student1</td>
+<td style="text-align: center;">tennis</td>
+<td style="text-align: center;">captain</td>
+</tr>
+<tr>
+<td style="text-align: center;">student2</td>
+<td style="text-align: center;">chess</td>
+<td style="text-align: center;">other</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>SQLで <span class="math inline">\(R_{sutuden\_club}\)</span>に対応するテーブルを作成するには次のようになる。</p>
+<div class="highlightpyg"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">student_club</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">student_name</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="c1">-- 学生名</span>
+<span class="w">  </span><span class="n">club</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="c1">-- 所属クラブ名</span>
+<span class="w">  </span><span class="n">title</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="c1">-- 役職</span>
+<span class="p">);</span>
+</code></pre></div>
+
+<p><code>psql</code>で実行すると次のようになる。</p>
+<div class="highlightpyg" id="pslq_sample01"><pre><span></span><code><span class="gp">postgres=#</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">student_club</span><span class="w"> </span><span class="p">(</span>
+<span class="gp">postgres(#</span><span class="w">   </span><span class="n">student_name</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="c1">-- 学生名</span>
+<span class="gp">postgres(#</span><span class="w">   </span><span class="n">club</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="c1">-- 所属クラブ名</span>
+<span class="gp">postgres(#</span><span class="w">   </span><span class="n">title</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="c1">-- 役職</span>
+<span class="gp">postgres(#</span><span class="w"> </span><span class="p">);</span>
+<span class="go">CREATE TABLE</span>
+</code></pre></div>
+
+<ul class="task-list">
+<li><label><input id="task_list_check0" type="checkbox"><strong>演習</strong>： <code>student_club</code> テーブルから<code>chess</code>クラブに所属する学生の名前を取得するSQLを考えて実行せよ。</label>
+<details class="kaitourei">
+<summary>
+回答例
+</summary>
+<div class="highlightpyg"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">student_name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">student_club</span>
+<span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="n">club</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'chess'</span><span class="p">;</span>
+</code></pre></div>
+
+</details></li>
+</ul>
+<p>単なるタスクリスト</p>
+<ul class="task-list">
+<li><label><input checked id="task_list_check1" type="checkbox">演習: データベースを作成する</label></li>
+<li><label><input id="task_list_check2" type="checkbox">演習: テーブルを定義する</label></li>
+<li><label><input id="task_list_check3" type="checkbox">演習: データを挿入する</label></li>
+</ul>
+<h2 id="vmの起動">VMの起動</h2>
+<ul class="task-list">
+<li><p><label><input id="task_list_check4" type="checkbox">Vagrant 経由で VM を起動する。<code>vagrant up</code> を実行する</label></p>
+<div class="highlightpyg" id="vagrantup"><table class="highlightpygtable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="gp">C:\Users\pcuser\vm&gt;</span> vagrant up
+</code></pre></div></td></tr></tbody></table></div>
+</li>
+<li><p><label><input id="task_list_check5" type="checkbox"><code>vagrant ssh</code>を実行する</label></p>
+<div class="highlightpyg" id="vagrantssh"><pre><span></span><code><span class="gp">C:\Users\pcuser\vm&gt;</span> vagrant ssh 
+</code></pre></div>
+</li>
+<li><p><label><input id="task_list_check6" type="checkbox"><code>apt</code> のパッケージ情報の更新</label></p>
+<div class="highlightpyg"><pre><span></span><code><span class="gp">vagrant@my1:~$ </span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</code></pre></div>
+</li>
+</ul>
+<h2 id="mermaid">Mermaid</h2>
+<p>アクセス権限</p>
+<pre class="mermaid">graph TB
+  user1(user1)
+  user2(user2)
+  subgraph schema1
+    table1
+  end
+  user1 -- Own --&gt; schema1
+  user1 -- Own, SELECT, INSERT  --&gt; table1
+  user2 -- Usage --&gt; schema1
+  user2 -- Create --x schema1</pre>
+<h2 id="演習課題">演習課題</h2>
+<ul class="task-list">
+<li><label><input checked id="task_list_check7" type="checkbox">演習: データベースを作成する</label></li>
+<li><label><input id="task_list_check8" type="checkbox">演習: テーブルを定義する</label></li>
+</ul>
+<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+  </script>
+    
+  
+  <button id="saveButton2" type="button">HTMLを保存</button><script>
+    function saveHTML() {
+      // DOMParserを使ってDOMに変換
+      const parser = new DOMParser();
+      const dom2 = parser.parseFromString(initialHtmlSource, "text/html");
+      // task-list checkbox checked state
+      orig_checkboxes = dom2.querySelectorAll("ul.task-list input[type='checkbox']")
+      orig_checkboxes.forEach((item) => {
+        // 今の tags を取得
+        currentele = document.getElementById(item.id);
+        if (currentele.checked) {
+          item.setAttribute("checked", "true");
+        } else {
+          item.removeAttribute("checked");
+        }
+      })
+
+      // details open state
+      orig_details = dom2.querySelectorAll("details.save_my_state");
+      orig_details.forEach((item) => {
+        // idで現状の状態を見る。
+        currentele = document.getElementById(item.id);
+        
+        if (currentele.open) {
+          item.setAttribute("open", "true");
+        } else {
+          item.removeAttribute("open");
+        }
+      })
+
+      // HTMLをBlobとして作成
+      // XMLSerializerを使ってHTML文字列に変換
+      updatedHtmlString = dom2.documentElement.outerHTML;
+      const blob = new Blob([updatedHtmlString], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+
+      // ダウンロードリンクを生成
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'データベース2_講義.html'; // ダウンロード時のファイル名
+      document.body.appendChild(a); // リンクを一時的にDOMに追加
+      a.click(); // クリックイベントを発火させてダウンロードを開始
+      document.body.removeChild(a); // リンクをDOMから削除
+      URL.revokeObjectURL(url); // URLを解放
+    }
+
+    // ボタンにこの関数を紐付ける
+    document.getElementById('saveButton').addEventListener('click', saveHTML);
+    document.getElementById('saveButton2').addEventListener('click', saveHTML);
+    // initial html source を取得する
+    const initialHtmlSource = document.documentElement.outerHTML;
+</script></body></html>
