@@ -6,7 +6,7 @@ span.linenos { color: inherit; background-color: transparent; padding-left: 5px;
 td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
 span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
 .highlightpyg .hll { background-color: #ffffcc }
-.highlightpyg { background: #e8e8e8; }
+.highlightpyg { background: #e8e8e8; margin: 0.2em 0;}
 .highlightpyg .c { color: #3D7B7B; font-style: italic } /* Comment */
 .highlightpyg .err { border: 1px solid #FF0000 } /* Error */
 .highlightpyg .k { color: #006000; font-weight: bold } /* Keyword */

@@ -157,8 +157,30 @@ with io.StringIO() as frep:
   frep.seek(0)
   replaced_markdown = frep.getvalue()
 
+# trim white spaces $ x+y $ -> $x+y$
+def trim_inline_math_spaces(md_text):
+    # コードブロック(```...```)とインラインコード(`...`)をスキップしつつ、
+    # エスケープされていない単一の $ ... $ にマッチさせる正規表現
+    pattern = re.compile(
+        r"(?P<code>```[\s\(\S\)]*?```|`[^`\n]+`)"  # コードブロック・インラインコード
+        r"|(?<!\\)(?<!\$)\$(?!\$)[ \t]*([^\n$]+?)[ \t]*(?<!\\)\$(?!\$)"  # インライン数式
+    )
+
+    def _replace(match: re.Match) -> str:
+        # コードブロック内の場合はそのまま返す
+        if match.group("code") is not None:
+            return match.group("code")
+        # 数式の中身の前後の半角スペース・タブを削除して $...$ にする
+        math_content = match.group(2).strip()
+        return f"${math_content}$"
+
+    return pattern.sub(_replace, md_text)
+
+replaced_markdown = trim_inline_math_spaces(replaced_markdown)
+
 
 markdown_text = replaced_markdown
+
 
 #####################
 # Pandoc を使い MarkdownファイルをHTML sunippetに変換する
@@ -169,7 +191,8 @@ filterscriptpath2 = scriptpardir / pathlib.Path(filterscript2)
 inner_html = None
 try:
   command = [pandoc_cmd, "--to", "html5",
-             "-f", "markdown+east_asian_line_breaks",
+             # "-f", "markdown+east_asian_line_breaks",
+             "-f", "markdown+east_asian_line_breaks+tex_math_single_backslash",# \( \) を数式に
              "--embed-resources",
              "--resource-path", str(input_file_dir),
              "--mathjax",
